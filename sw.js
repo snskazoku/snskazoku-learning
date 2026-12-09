@@ -1,6 +1,6 @@
 /* SNSKAZOKU Learning: keeps every app on the device so it plays without internet.
    Uses the internet copy when it can (so updates show up), and the saved copy when offline. */
-const VERSION = 'snskazoku-learning-a518d9bcdf';
+const VERSION = 'snskazoku-learning-8ceac779a1';
 const FILES = ["./", "index.html", "grade5-mock-exams.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener('install', (event) => {

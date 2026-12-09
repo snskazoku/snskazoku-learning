@@ -1214,7 +1214,7 @@ PAPERS.forEach(p => {
 });
 
 /* ---------- state ---------- */
-let S = { name: 'Hikaru', att: {}, hist: {} };
+let S = { name: '', att: {}, hist: {} };
 const load = () => { try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.att) return j; } catch (e) {} return null; };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -1404,8 +1404,8 @@ function renderHome() {
   const doneP = PAPERS.filter(p => S.att[p.id] && S.att[p.id].done);
   const avg = doneP.length ? Math.round(doneP.reduce((a, p) => a + summary(p, S.att[p.id]).pct, 0) / doneP.length) : null;
   const dates = [...new Set(PAPERS.map(p => p.date))];
-  app.innerHTML = `<header class="top"><div class="ttl"><h1>Grade 5 mock exams</h1><p class="sub">First Semester Examination 2026/2027 · 5 Ibnu Khaldun · International Islamic School Malaysia</p></div>
-    <div class="meta"><label class="who" for="nm"><span>Student</span><input id="nm" value="${esc(S.name)}" maxlength="30" autocomplete="off"></label><div class="cd">${cd}</div></div></header>
+  app.innerHTML = `<header class="top"><div class="ttl"><h1>Grade 5 mock exams</h1><p class="sub">First Semester Examination 2026/2027 · Grade 5</p></div>
+    <div class="meta"><label class="who" for="nm"><span>Student</span><input id="nm" value="${esc(S.name)}" placeholder="Type your name" maxlength="30" autocomplete="off"></label><div class="cd">${cd}</div></div></header>
   <section class="prog" aria-label="Progress"><div class="pdots">${PAPERS.map(p => { const st = statusOf(p); return `<a href="#${p.id}" class="pd ${st.cls}" style="--c:var(--${p.subj})" title="${esc(p.short)}: ${esc(st.txt)}"></a>`; }).join('')}</div><p>${doneP.length} of ${PAPERS.length} papers done${avg != null ? ` · average ${avg}%` : ''}</p></section>
   <main class="tt">${dates.map(d => `<section class="day"><div class="dh"><b>${new Date(d + 'T12:00:00+08:00').getDate()}</b><span>${new Date(d + 'T12:00:00+08:00').toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'Asia/Kuala_Lumpur' })}<br>December</span></div><div class="tks">${PAPERS.filter(p => p.date === d).map(ticket).join('')}</div></section>`).join('')}</main>
   <footer class="foot"><div><h2>How it works</h2><ul><li><b>Timed exam</b> uses the real paper length from the school timetable and hands in automatically when time runs out.</li><li><b>Practice</b> has no timer, and you can check each answer as you go.</li><li>Answers save automatically in this browser, so you can close the page and resume later.</li><li>Written answers get a suggested mark. An adult should check them, and the essays, on the results page.</li><li>The listening paper is read aloud by the computer, so turn the sound on.</li></ul></div><div><h2>Sources</h2><p>Topics follow the school’s study portion for each subject, the Cambridge Primary Stage 5 curriculum, Tr. Fadil’s Islamic Studies slides on the class Padlet, and Units 1–2 of the Arabic activity book <i>Kuasai PBD Bahasa Arab Tahun 5</i>. All questions are new practice questions, not real exam papers.</p><button type="button" class="lnk" id="reset">Clear all saved answers and scores</button></div></footer>`;
@@ -1754,7 +1754,7 @@ function renderResults(p) {
 window.__mock = { grade, suggest, isComplete, isBlank, summary, BY };
 window.addEventListener('hashchange', route);
 function start(data) {
-  const loaded = (data && data.att) ? data : load(); if (loaded) S = Object.assign({ name: 'Hikaru', att: {}, hist: {} }, loaded);
+  const loaded = (data && data.att) ? data : load(); if (loaded) S = Object.assign({ name: '', att: {}, hist: {} }, loaded);
   /* A paper whose questions were rewritten gets a new ver; answers saved for the old version no longer fit, so drop them (scores stay in the history) */
   let stale = false; PAPERS.forEach(p => { const at = S.att[p.id]; if (at && (at.ver || 0) !== (p.ver || 0)) { delete S.att[p.id]; stale = true; } });
   if (stale) save();
