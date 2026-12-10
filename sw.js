@@ -23,7 +23,8 @@ self.addEventListener('fetch', (event) => {
 
 async function fromNetworkOrSaved(req) {
   const cache = await caches.open(VERSION);
-  const network = fetch(req).then((res) => {
+  // always ask GitHub for the newest copy (skip the browser's 10-minute memory)
+  const network = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
     if (res && res.ok && res.type === 'basic') cache.put(req, res.clone());
     return res;
   });
