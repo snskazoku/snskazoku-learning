@@ -8,7 +8,8 @@
 @font-face{font-family:AQ;src:url(amiri-quran.woff2) format("woff2");font-display:block}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1530);--ink:light-dark(#13204a,#eaf0ff);--soft:light-dark(#506089,#a9b6dc);--field:light-dark(#1d3f94,#16307a);--tq:light-dark(#0b7f8a,#4fd0d6);--pale:light-dark(#dff3f3,#152650);--line:light-dark(#c3cfe8,#33457d);--red:#d23a28;--paper:light-dark(#fffdf7,#0f1a3b);--rule:light-dark(#cbd6ec,#2d3f74)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-pick=light]{color-scheme:light}:root[data-pick=dark]{color-scheme:dark}
+/* pilihan pembaca menang atas color-scheme yang dipasang penampil di atribut style */
+:root[data-pick=light]{color-scheme:light!important}:root[data-pick=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
