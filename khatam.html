@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
 <style>
-@font-face{font-family:AQ;src:url(amiri-quran.woff2) format("woff2");font-display:block}
+@font-face{font-family:QM;src:url(qmh-old-madina.woff2) format("woff2");font-display:block}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1530);--ink:light-dark(#13204a,#eaf0ff);--soft:light-dark(#506089,#a9b6dc);--field:light-dark(#1d3f94,#16307a);--tq:light-dark(#0b7f8a,#4fd0d6);--pale:light-dark(#dff3f3,#152650);--line:light-dark(#c3cfe8,#33457d);--red:#d23a28;--paper:light-dark(#fffdf7,#0f1a3b);--rule:light-dark(#cbd6ec,#2d3f74)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* pilihan pembaca menang atas color-scheme yang dipasang penampil di atribut style */
@@ -118,7 +118,7 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 #ph1{overflow:hidden;text-overflow:ellipsis}
 #stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
 #page{background:var(--paper);border:2px solid var(--field);outline:1px solid var(--tq);outline-offset:3px;border-radius:4px;padding:var(--py,10px) var(--px,14px);flex:none}
-#txt{direction:rtl;font-family:AQ,"Amiri Quran","Scheherazade New",serif;font-size:var(--f,22px);width:var(--W,300px);height:calc(var(--pitch,40px)*15);display:flex;flex-direction:column;justify-content:center;color:light-dark(#000,#f4f6ff);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#txt{direction:rtl;font-family:QM,"Amiri Quran","Scheherazade New",serif;font-size:var(--f,22px);width:var(--W,300px);height:calc(var(--pitch,40px)*15);display:flex;flex-direction:column;justify-content:center;color:light-dark(#000,#f4f6ff);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #txt .r{flex:none;height:var(--pitch,40px);line-height:var(--pitch,40px);text-align:center;white-space:nowrap}
 #txt.ruled .r{border-bottom:1px solid var(--rule)}#txt.ruled .r:first-child{border-top:1px solid var(--rule)}
 #txt .r>span{display:inline-block;vertical-align:top;position:relative;top:-.05em}
@@ -128,7 +128,7 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 :root{--p:light-dark(#d4176f,#ff86bd);--g:light-dark(#0b7a3b,#5fdc95);--r:light-dark(#e2380f,#ff8a62);--b:light-dark(#0a72c9,#63b8ff);--q:light-dark(#3b2cb8,#b9adff)}
 #txt i{font-style:normal}.tw{position:relative;display:inline-block}.un{position:absolute;inset:0;white-space:nowrap}.un .c-0,.un .c-P,.un .c-G,.un .c-R,.un .c-B,.un .c-Q{color:transparent}.solo .up{display:none}#txt .solo .un{position:static}#txt .solo .un .c-0{color:inherit}#txt.tj .solo .un .c-P{color:var(--p)}#txt.tj .solo .un .c-G{color:var(--g)}#txt.tj .solo .un .c-R{color:var(--r)}#txt.tj .solo .un .c-B{color:var(--b)}#txt.tj .solo .un .c-Q{color:var(--q)}.up{position:relative}#txt:not(.tj) .solo .un i{color:inherit}#txt:not(.tj) .un i:not([class*="c-0"]):is(.c-p,.c-g,.c-r,.c-b){color:inherit}#txt.tj .c-p{color:var(--p)}#txt.tj .c-g{color:var(--g)}#txt.tj .c-r{color:var(--r)}#txt.tj .c-b{color:var(--b)}#txt.tj .c-q{color:var(--q)}
 #txt .v.read .n{color:var(--tq)}#txt .v.sel{background:color-mix(in srgb,var(--tq) 22%,transparent)}
-#txt .sj{background:var(--pale);border-radius:6px}#txt .n{color:var(--soft);white-space:nowrap;margin-inline:.15em}
+#txt .sj{background:var(--pale);border-radius:6px}#txt .n{color:var(--soft);white-space:nowrap;margin-inline:.06em}
 #txt .msg{direction:ltr;font:16px/1.5 Mulish,sans-serif;text-align:center;padding:20px;white-space:normal}
 #act{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));border-top:1px solid var(--line);background:var(--bg)}
 #act button{min-height:46px}#done{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -217,8 +217,8 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 </div></section>
 
 <section class="band"><div class="in"><h2>Tentang teks</h2>
-<p class="note">Teks Utsmani riwayat Hafs dari The Noble Quran Encyclopedia (quranenc.com) lewat quran-json, CC BY 4.0; kode tanda tanwin disesuaikan dengan font. Seluruh 6.236 ayat, tanda waqaf dan tanda sajdah sudah dicocokkan dengan teks resmi Kompleks Percetakan Al-Quran Raja Fahd (UthmanicHafs v3.0), teks QUL dan data mushaf Madinah 1405 H. Tiga tempat diselaraskan dengan teks Kompleks Raja Fahd: sukun pada hamzah di Al-Baqarah 72 (فَٱدَّٰرَٰءۡتُمۡ), sin kecil di bawah shad di At-Tur 37 (ٱلۡمُصَۣيۡطِرُونَ), dan spasi pada مَا لِيَ (An-Naml 20, Yasin 22) serta مَا مِنَّا (As-Saffat 164, Fussilat 47).</p>
-<p class="note">Pembagian 604 halaman dan susunan 15 baris mengikuti mushaf Madinah 1405 H (data baris: quran-madina-html). Beberapa cetakan Indonesia bergeser satu kata di ujung baris. Tarikan huruf (kasyidah) hanya untuk meratakan baris: hurufnya tetap sama dan bacaannya tidak dipanjangkan. Kata berlatar pirus muda menandai ayat sajdah. Warna tajwid dihitung dari tanda baca teks, untuk membantu belajar, dan tidak menggantikan guru.</p>
+<p class="note">Teks Utsmani riwayat Hafs dari The Noble Quran Encyclopedia (quranenc.com) lewat quran-json, CC BY 4.0; kode tanda tanwin dan tanda bulat (huruf yang tidak dibaca) disesuaikan dengan font. Seluruh 6.236 ayat, tanda waqaf dan tanda sajdah sudah dicocokkan dengan teks resmi Kompleks Percetakan Al-Quran Raja Fahd (UthmanicHafs v3.0), teks QUL dan data mushaf Madinah 1405 H. Tiga tempat diselaraskan dengan teks Kompleks Raja Fahd: sukun pada hamzah di Al-Baqarah 72 (فَٱدَّٰرَٰءۡتُمۡ), sin kecil di bawah shad di At-Tur 37 (ٱلۡمُصَۣيۡطِرُونَ), dan spasi pada مَا لِيَ (An-Naml 20, Yasin 22) serta مَا مِنَّا (As-Saffat 164, Fussilat 47).</p>
+<p class="note">Pembagian 604 halaman dan susunan 15 baris mengikuti mushaf Madinah 1405 H (data baris: quran-madina-html). Huruf mushaf: QMH Old Madina, turunan DigitalKhatt Old Madina karya Amine Anane (SIL Open Font License), yang meniru tulisan mushaf Madinah sehingga harakat dekat dengan hurufnya. Beberapa cetakan Indonesia bergeser satu kata di ujung baris. Tarikan huruf (kasyidah) hanya untuk meratakan baris: hurufnya tetap sama dan bacaannya tidak dipanjangkan. Kata berlatar pirus muda menandai ayat sajdah. Warna tajwid dihitung dari tanda baca teks, untuk membantu belajar, dan tidak menggantikan guru.</p>
 </div></section>
 </section>
 
@@ -275,7 +275,9 @@ function rose(m,d){let o='<circle r="196" fill="#fff" opacity=".07"/>';
  for(let i=0;i<30;i++){const s=JZ[i],e=i<29?JZ[i+1]-1:6236,f=Math.max(0,Math.min(1,(m-s+1)/(e-s+1)));const P='M0 -86C-15 -118 -17 -150 0 -190C17 -150 15 -118 0 -86Z';
   o+=`<g transform="rotate(${i*12+6})"><title>Juz ${i+1}</title><path d="${P}" fill="#fff" opacity=".22"/>${f?`<path d="${P}" fill="${f===1?'#5fd6da':'#ff8a78'}" transform="translate(0 -86) scale(${.35+.65*f}) translate(0 86)"/>`:''}</g>`}
  $('rose').innerHTML=o+`<circle r="78" fill="#fff"/><g fill="#1d3f94" text-anchor="middle" font-family="Reem Kufi,Mulish,sans-serif"><text y="8" font-size="52" font-weight="700">${d}</text><text y="34" font-size="17">dari 604 hal.</text></g>`}
-async function chunk(k){if(!cache[k])cache[k]=fetch(`mushaf/${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[k];throw e});return cache[k]}
+// Data memakai kode KFGQPC lama: U+0652 = tanda bulat untuk huruf yang tidak dibaca. Font Madinah memakai U+06DF untuk tanda itu (U+0652 di font ini = sukun)
+const fix=a=>{for(const p of a)for(const x of p.l)if(x[0]!=='s'&&x[0]!=='b')for(const s of x[2])s[2]=s[2].replace(/\u0652/g,'\u06df');return a};
+async function chunk(k){if(!cache[k])cache[k]=fetch(`mushaf/${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(fix).catch(e=>{delete cache[k];throw e});return cache[k]}
 // k: satu huruf warna per karakter ('.' = tanpa warna). U+06E4 dalam teks ini garis penanda kata sajdah, bukan mad
 const WK=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Android/.test(navigator.userAgent);
 const ISB=/[\u0621-\u063a\u0640-\u064a\u0671]/,DUAL=/[بتثجحخسشصضطظعغفقكلمنهيئـى]/;
@@ -317,20 +319,20 @@ function pull(t,k,L){let o='',m='',p=0;
  for(const[at,c]of L.sort((a,b)=>a[0]-b[0])){let a=at-1;while(a>0&&!ISB.test(t[a]))a--;let col=k[a];for(let x=a+1;x<at;x++)if(k[x]!=='.'&&k[x]!==col&&!TAN(t,x))col=k[x];
   o+=t.slice(p,at)+'ـ'.repeat(c);m+=k.slice(p,at)+col.repeat(c);p=at}
  return[o+t.slice(p),m+k.slice(p)]}
-const line=(x,P)=>x[2].map(([s,a,t,k,e],j)=>{if(P&&P[j])[t,k]=pull(t,k,P[j]);return`<span class="v" role="button" tabindex="0" data-i="${SS[s-1]+a-1}">${ayat(t,k)}${e?`<span class="n">\u00a0\u06dd${ar(a)}</span>`:''}</span>`}).join(' ');
+const line=(x,P)=>x[2].map(([s,a,t,k,e],j)=>{if(P&&P[j])[t,k]=pull(t,k,P[j]);return`<span class="v" role="button" tabindex="0" data-i="${SS[s-1]+a-1}">${ayat(t,k)}${e?`<span class="n"> \u06dd${ar(a)}</span>`:''}</span>`}).join(' ');
 // Lebar satu tatweel per ukuran huruf, diukur dari font
 let KW=0;function kw(){if(KW)return KW;const e=document.createElement('span');e.style.cssText='position:absolute;visibility:hidden;white-space:pre;font-size:100px';$('txt').append(e);
- e.textContent='ب'+'ـ'.repeat(16)+'ب';const a=e.getBoundingClientRect().width;e.textContent='بب';const v=(a-e.getBoundingClientRect().width)/1600;e.remove();if(v>0&&document.fonts?.check?.('100px AQ'))KW=v;return v>0?v:.19}
+ e.textContent='ب'+'ـ'.repeat(16)+'ب';const a=e.getBoundingClientRect().width;e.textContent='بب';const v=(a-e.getBoundingClientRect().width)/1600;e.remove();if(v>0&&document.fonts?.check?.('100px QM'))KW=v;return v>0?v:.19}
 // Sisa lebar: huruf dilebarkan/dirapatkan sedikit (s), jarak kata berubah sedikit (w, px), ukuran huruf dikecilkan hanya kalau masih terlalu panjang (z)
 function solve(n,g,tg,f){let s=1,w=0,z=1,u=n;
  if(n<tg){s=Math.min(1.04,tg/n);if(n*s<tg&&g)w=Math.min(.06*f,(tg/s-n)/g);u=n+w*g;
   if(u*s<tg)s=Math.min(1.1,tg/u);if(u*s<tg&&g){w=Math.min(.15*f,(tg/s-n)/g);u=n+w*g}}
- else if(n>tg){if(g)w=-Math.min(.06*f,(n-tg)/g);u=n+w*g;if(u>tg)s=Math.max(.94,tg/u);
-  if(u*s>tg&&g){w=-Math.min(.1*f,(n-tg/s)/g);u=n+w*g}if(u*s>tg)s=Math.max(.9,tg/u);if(u*s>tg)z=tg/(u*s)}
+ else if(n>tg){if(g)w=-Math.min(.04*f,(n-tg)/g);u=n+w*g;if(u>tg)s=Math.max(.94,tg/u);
+  if(u*s>tg&&g){w=-Math.min(.06*f,(n-tg/s)/g);u=n+w*g}if(u*s>tg)s=Math.max(.9,tg/u);if(u*s>tg)z=tg/(u*s)}
  return[s,w,z]}
 // Satu ukuran huruf untuk semua halaman: dari tinggi layar (15 baris) dan lebar layar (baris penuh ≈ K × ukuran huruf).
 // Baris pendek ditarik (kasyidah), lalu huruf dilebarkan sampai 4% dan jarak kata sedikit; baris panjang dirapatkan.
-const K=18.5,RH=1.95;
+const K=17.5,RH=1.95,WB=.12;
 function fit(){if(tab!=='baca')return;const S=$('stage'),T=$('txt'),B=$('baca');
  const sw=S.clientWidth-16,sh=S.clientHeight-16;if(sw<=0||sh<=0)return;
  const px=Math.max(8,Math.min(22,sw*.03)),py=Math.max(6,Math.min(16,sh*.015)),bw=12;
@@ -342,14 +344,14 @@ function fit(){if(tab!=='baca')return;const S=$('stage'),T=$('txt'),B=$('baca');
  B.classList.toggle('small',tall);S.classList.toggle('scroll',tall);
  const rows=[...T.querySelectorAll('.t')];if(!rows.length)return;
  const fo=document.activeElement?.closest?.('#txt .v')?.dataset.i,tw=kw()*f;
- for(const d of rows){const e=d.firstElementChild;e.removeAttribute('style');e.innerHTML=line(LN[d.dataset.l])}
+ for(const d of rows){const e=d.firstElementChild;e.removeAttribute('style');e.style.wordSpacing=WB+'em';e.innerHTML=line(LN[d.dataset.l])}
  lay();
  const J=rows.map(d=>{const e=d.firstElementChild,n=e.getBoundingClientRect().width,w=Math.min(1,+d.dataset.w||1),tg=W*(w>.97?1:w)-.5,g=(e.textContent.match(/[ \u00a0]/g)||[]).length,want=tg/1.04-n-.06*f*g;
   return{d,e,n,tg,g,P:want>tw/2?place(LN[d.dataset.l],Math.round(want/tw)):null}});
  let re=0;for(const j of J)if(j.P){j.e.innerHTML=line(LN[j.d.dataset.l],j.P);re=1}
  if(re)lay();
  for(const j of J){const[s,w,z]=solve(j.P?j.e.getBoundingClientRect().width:j.n,j.g,j.tg,f),st=j.e.style;
-  if(z<.999)st.fontSize=(f*z).toFixed(2)+'px';if(Math.abs(w)>.005)st.wordSpacing=(w/f).toFixed(4)+'em';if(Math.abs(s-1)>.0005)st.transform=`scaleX(${s.toFixed(4)})`}
+  if(z<.999)st.fontSize=(f*z).toFixed(2)+'px';st.wordSpacing=(WB+w/f).toFixed(4)+'em';if(Math.abs(s-1)>.0005)st.transform=`scaleX(${s.toFixed(4)})`}
  if(fo)T.querySelector(`.v[data-i="${fo}"]`)?.focus({preventScroll:true});
  paint()}
 document.fonts?.ready.then(()=>fit());document.fonts?.addEventListener?.('loadingdone',()=>fit());
