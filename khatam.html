@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Khatam sebelum Idul Fitri</title>
-<meta name="claude:search" content="Halaman untuk membaca Al-Quran 604 halaman mushaf Madinah, menyimpan ayat terakhir yang dibaca, dan mengikuti rencana khatam harian sebelum Idul Fitri 2027. Tiga bagian: Baca (satu halaman mushaf 15 baris bergaris yang diam, tidak bergulir), Menu (target hari ini, pilih surah, ayat, juz atau halaman, rencana harian) dan Setting (pembaca, warna tajwid, garis). Beberapa pembaca bisa punya catatan sendiri. Tampilan biru kobalt dan pirus dengan bunga 30 kelopak, satu untuk tiap juz. Quran reader, khatam tracker, bookmark, jadwal ngaji.">
+<meta name="claude:search" content="Membaca Al-Quran 604 halaman mushaf Madinah, menyimpan ayat terakhir yang dibaca, dan mengikuti rencana khatam harian sebelum Idul Fitri 2027. Tiga bagian: Baca (satu halaman 15 baris bergaris yang diam, diratakan dengan tarikan huruf), Menu (target hari ini, pilih surah, ayat, juz atau halaman, rencana harian) dan Setting (pembaca, warna terang atau gelap, tajwid, garis). Tampilan biru kobalt dan pirus dengan bunga 30 kelopak, satu untuk tiap juz. Quran reader, khatam tracker, bookmark, jadwal ngaji.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
 <style>
 @font-face{font-family:AQ;src:url(amiri-quran.woff2) format("woff2");font-display:block}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1530);--ink:light-dark(#13204a,#eaf0ff);--soft:light-dark(#506089,#a9b6dc);--field:light-dark(#1d3f94,#16307a);--tq:light-dark(#0b7f8a,#4fd0d6);--pale:light-dark(#dff3f3,#152650);--line:light-dark(#c3cfe8,#33457d);--red:#d23a28;--paper:light-dark(#fffdf7,#0f1a3b);--rule:light-dark(#cbd6ec,#2d3f74)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-pick=light]{color-scheme:light}:root[data-pick=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
@@ -18,7 +19,7 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 :focus-visible{outline:3px solid var(--tq);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><link rel="manifest" href="manifest.webmanifest">
+</style><script>try{const v=JSON.parse(localStorage.getItem('khatam.thm'));if(v==='light'||v==='dark')document.documentElement.dataset.pick=v}catch{}</script><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1b1446">
@@ -116,10 +117,11 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 #ph1{overflow:hidden;text-overflow:ellipsis}
 #stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
 #page{background:var(--paper);border:2px solid var(--field);outline:1px solid var(--tq);outline-offset:3px;border-radius:4px;padding:var(--py,10px) var(--px,14px);flex:none}
-#txt{direction:rtl;font-family:AQ,"Amiri Quran","Scheherazade New",serif;font-size:var(--f,22px);width:var(--W,300px);height:calc(var(--pitch,40px)*15);display:flex;flex-direction:column;justify-content:center;color:light-dark(#111,#f4f6ff);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#txt{direction:rtl;font-family:AQ,"Amiri Quran","Scheherazade New",serif;font-size:var(--f,22px);width:var(--W,300px);height:calc(var(--pitch,40px)*15);display:flex;flex-direction:column;justify-content:center;color:light-dark(#000,#f4f6ff);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #txt .r{flex:none;height:var(--pitch,40px);line-height:var(--pitch,40px);text-align:center;white-space:nowrap}
 #txt.ruled .r{border-bottom:1px solid var(--rule)}#txt.ruled .r:first-child{border-top:1px solid var(--rule)}
 #txt .r>span{display:inline-block;vertical-align:top;position:relative;top:-.05em}
+#txt .t{display:flex;justify-content:center}#txt .t>span{flex:none}
 #txt .s>span{display:block;top:0;background:var(--field);color:#fff;border-radius:4px;margin:5px 0;line-height:calc(var(--pitch,40px) - 10px);font-size:.82em}
 #txt .v{cursor:pointer;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 :root{--p:light-dark(#d4176f,#ff86bd);--g:light-dark(#0b7a3b,#5fdc95);--r:light-dark(#e2380f,#ff8a62);--b:light-dark(#0a72c9,#63b8ff);--q:light-dark(#3b2cb8,#b9adff)}
@@ -144,7 +146,10 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 
 <style>
 #top{background:var(--field);color:#fff}#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px;align-items:center}
-#top h1{font-size:clamp(20px,3vw,26px);font-weight:500}#today{font:700 clamp(32px,6vw,48px)/1.05 "Reem Kufi",Mulish,sans-serif;margin:16px 0 10px}
+#top h1{font-size:clamp(20px,3vw,26px);font-weight:500}
+#today{display:block;width:100%;max-width:560px;min-height:0;text-align:start;margin:16px 0 12px;padding:12px 16px 13px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.55);border-radius:14px;color:#fff}
+#today:disabled{opacity:1}#today:not(:disabled):hover{background:rgba(255,255,255,.18)}
+#tdy{display:block;font:700 clamp(30px,6vw,46px)/1.08 "Reem Kufi",Mulish,sans-serif}#tgo{display:block;margin-top:8px;font:800 15px/1.3 Mulish,sans-serif;color:#c4f4f4}#tgo:empty{display:none}
 #top .row{margin-top:18px}#save{font-size:14px;margin-top:12px}
 #rose{width:100%;max-width:340px;display:block;margin:auto}
 @media(max-width:600px){#top .in{grid-template-columns:minmax(0,1fr)}#rose{max-width:250px}}
@@ -153,13 +158,13 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 .pick.two{grid-template-columns:minmax(0,1fr) auto}
 #plan{background:var(--pale)}#steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:22px 0}#steps b{display:block;font:700 32px/1.1 "Reem Kufi",sans-serif;color:var(--tq)}
 .mon{margin:22px 0 8px;font-weight:800}.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
-.d{background:var(--bg);border-radius:6px;padding:7px 9px;font-size:13px;line-height:1.35}.d b{display:block;font-size:17px}.d.ok{background:var(--tq);color:var(--bg)}.d.now{outline:3px solid var(--red)}.d.late{box-shadow:inset 0 0 0 2px var(--red)}
+.d{width:100%;min-height:0;text-align:start;border:0;background:var(--bg);color:var(--ink);border-radius:6px;padding:7px 9px;font:400 13px/1.35 Mulish,sans-serif}.d b{display:block;font-size:17px}.d:hover{box-shadow:inset 0 0 0 2px var(--tq)}.d.ok{background:var(--tq);color:var(--bg)}.d.now{outline:3px solid var(--red)}.d.late{box-shadow:inset 0 0 0 2px var(--red)}
 @media(max-width:600px){#steps{grid-template-columns:1fr;gap:14px}}
 </style>
 <section id="menu" class="scr" role="tabpanel" aria-labelledby="t-menu" hidden>
 <header id="top" class="band"><div class="in"><div>
 <h1>Khatam sebelum Idul Fitri</h1>
-<p id="today">Memuat catatan…</p><p id="sub"></p>
+<button id="today" disabled><span id="tdy">Memuat catatan…</span><span id="tgo"></span></button><p id="sub"></p>
 <div class="row"><button class="go" id="cont" disabled>Lanjut baca</button></div>
 <p id="save" role="status"></p></div>
 <svg id="rose" viewBox="-200 -200 400 400" role="img" aria-label="Kemajuan 30 juz"></svg></div></header>
@@ -174,6 +179,7 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 <section id="plan" class="band"><div class="in"><h2>Target dan rencana harian</h2>
 <div id="steps"></div>
 <div class="row"><label for="goal">Target selesai</label><input type="date" id="goal" max="2027-03-09"><button id="re">Atur ulang dari posisi sekarang</button></div>
+<p style="margin-top:20px">Ketuk satu hari untuk membuka halaman targetnya.</p>
 <div id="cal"></div>
 <p style="margin-top:18px;font-size:14px">Ramadan diperkirakan mulai 8 Februari 2027 dan Idul Fitri 9 atau 10 Maret 2027, menunggu pengumuman resmi.</p>
 </div></section>
@@ -185,6 +191,10 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 .ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{min-height:0;width:22px;height:22px;accent-color:var(--tq)}
 #leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 18px;margin-top:14px;font-size:13px;line-height:1.4}#leg div{display:grid;grid-template-columns:18px 1fr;gap:9px}#leg i{height:18px;border-radius:3px;margin-top:1px}#leg b{display:block}
 #set .note{margin-top:14px;font-size:14px;color:var(--soft);max-width:75ch}
+.seg{border:0;padding:0;margin:12px 0 6px;display:flex;flex-wrap:wrap;gap:8px}.seg legend{float:left;width:100%;font-weight:800;padding:0;margin-bottom:8px}
+.seg label{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 16px 6px 12px;border:1px solid var(--line);border-radius:22px;background:var(--bg);cursor:pointer;font-weight:600}
+.seg input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--tq)}.seg label:has(input:checked){border-color:var(--tq);box-shadow:inset 0 0 0 1px var(--tq)}
+.seg i{width:26px;height:20px;border-radius:4px;border:1px solid var(--line);display:grid;place-items:center;font:700 13px/1 serif;font-style:normal}
 </style>
 <section id="set" class="scr" role="tabpanel" aria-labelledby="t-set" hidden>
 <section class="band"><div class="in"><h2>Pembaca</h2>
@@ -195,14 +205,19 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 </div></section>
 
 <section class="band" style="background:var(--pale)"><div class="in"><h2>Tampilan</h2>
+<fieldset class="seg" id="thm"><legend>Warna halaman</legend>
+<label><input type="radio" name="thm" value="auto">Otomatis</label>
+<label><input type="radio" name="thm" value="light"><i style="background:#fffdf7;color:#000" aria-hidden="true">ب</i>Terang, huruf hitam</label>
+<label><input type="radio" name="thm" value="dark"><i style="background:#0f1a3b;color:#f4f6ff" aria-hidden="true">ب</i>Gelap</label></fieldset>
+<p class="note" style="margin-top:4px">Otomatis mengikuti tampilan HP atau aplikasi.</p>
 <div class="row" style="gap:4px 26px;margin-top:10px"><label class="ck"><input type="checkbox" id="tj" checked>Warna tajwid</label><label class="ck"><input type="checkbox" id="gr" checked>Garis di setiap baris</label></div>
-<p class="note">Ukuran huruf menyesuaikan layar supaya satu halaman (15 baris) muat tanpa digeser. Ketuk satu ayat untuk menandainya, lalu tekan tombol simpan di bawah halaman.</p>
+<p class="note">Ukuran huruf menyesuaikan layar supaya satu halaman (15 baris) muat tanpa digeser. Baris diratakan seperti mushaf cetak: sambungan huruf ditarik (kasyidah) dan huruf sedikit dilebarkan atau dirapatkan, jadi jarak antarkata tetap pendek. Ketuk satu ayat untuk menandainya, lalu tekan tombol simpan di bawah halaman.</p>
 <div id="leg"></div>
 </div></section>
 
 <section class="band"><div class="in"><h2>Tentang teks</h2>
 <p class="note">Teks Utsmani riwayat Hafs dari The Noble Quran Encyclopedia (quranenc.com) lewat quran-json, CC BY 4.0; kode tanda tanwin disesuaikan dengan font. Seluruh 6.236 ayat, tanda waqaf dan tanda sajdah sudah dicocokkan dengan teks resmi Kompleks Percetakan Al-Quran Raja Fahd (UthmanicHafs v3.0), teks QUL dan data mushaf Madinah 1405 H. Tiga tempat diselaraskan dengan teks Kompleks Raja Fahd: sukun pada hamzah di Al-Baqarah 72 (فَٱدَّٰرَٰءۡتُمۡ), sin kecil di bawah shad di At-Tur 37 (ٱلۡمُصَۣيۡطِرُونَ), dan spasi pada مَا لِيَ (An-Naml 20, Yasin 22) serta مَا مِنَّا (As-Saffat 164, Fussilat 47).</p>
-<p class="note">Pembagian 604 halaman dan susunan 15 baris mengikuti mushaf Madinah 1405 H (data baris: quran-madina-html). Beberapa cetakan Indonesia bergeser satu kata di ujung baris. Kata berlatar pirus muda menandai ayat sajdah. Warna tajwid dihitung dari tanda baca teks, untuk membantu belajar, dan tidak menggantikan guru.</p>
+<p class="note">Pembagian 604 halaman dan susunan 15 baris mengikuti mushaf Madinah 1405 H (data baris: quran-madina-html). Beberapa cetakan Indonesia bergeser satu kata di ujung baris. Tarikan huruf (kasyidah) hanya untuk meratakan baris: hurufnya tetap sama dan bacaannya tidak dipanjangkan. Kata berlatar pirus muda menandai ayat sajdah. Warna tajwid dihitung dari tanda baca teks, untuk membantu belajar, dan tidak menggantikan guru.</p>
 </div></section>
 </section>
 
@@ -224,7 +239,7 @@ const RAM=dn('2027-02-08'),GOAL='2027-03-05';
 const mk=(start,goal,base)=>{const a=dn(start),b=dn(goal),r=Math.max(0,b-Math.max(a,RAM)+1),pre=Math.max(0,b-a+1-r),left=604-base;let p=1;while(p*pre+(p+2)*r<left&&p<604)p++;return{start,goal,base,p,r:p+2}};
 const cum=(P,n)=>{const a=dn(P.start);if(n<a)return P.base;const pre=Math.max(0,Math.min(n+1,RAM)-a),r=Math.max(0,n+1-Math.max(a,RAM));return Math.min(604,P.base+pre*P.p+r*P.r)};
 const fresh=n=>({name:n,mark:0,plan:mk('2026-12-25',GOAL,0)});
-let R={saya:fresh('Saya')},me=LS.get('me','saya'),pg=0,sel=0,db=null,ready=false,undo=null,q=Promise.resolve(),cache={},tt,exists=new Set,tab='baca';
+let R={saya:fresh('Saya')},me=LS.get('me','saya'),pg=0,sel=0,db=null,ready=false,undo=null,q=Promise.resolve(),cache={},tt,exists=new Set,tab='baca',tgp=1,LN=[];
 const cur=()=>R[me]||R[me=Object.keys(R)[0]];
 const say=t=>{$('save').textContent=t;$('save2').textContent=t};
 function put(id,v){R[id]=v;draw();
@@ -240,14 +255,17 @@ function draw(){const r=cur(),d=doneP(r.mark),P=r.plan,t=now(),a=dn(P.start),due
  else if(t<a){h=`Mulai ${t+1===a?'besok':fmt(a,{day:'numeric',month:'long'})}`;s=`Target hari pertama: ${rg(P.base+1,cum(P,a))}. Boleh mulai lebih awal.`}
  else if(d>=due){h='Target hari ini selesai';const n=cum(P,t+1);s=d>=n?`Sudah lebih cepat ${d-due} halaman dari rencana.`:`Besok: ${rg(d+1,n)}.`}
  else{h=`Hari ini ${rg(d+1,due)}`;const lt=cum(P,t-1)-d;s=lt>0?`Termasuk ${lt} halaman yang tertinggal. Kalau terlalu banyak, atur ulang rencana di bawah.`:`${due-d} halaman lagi untuk hari ini.`}
- $('today').textContent=h;$('sub').textContent=s+(r.mark?` Terakhir dibaca: ${ref(r.mark)}, halaman ${pageOf(r.mark)}.`:'');
+ tgp=Math.min(604,d+1);const kh=r.mark===6236;
+ $('tdy').textContent=h;$('tgo').textContent=kh?'':`${t>=a&&d>=due?'Lanjut ke':'Buka'} halaman ${tgp} ›`;$('today').disabled=kh;
+ $('today').setAttribute('aria-label',kh?h:`${h}. Buka halaman ${tgp}`);
+ $('sub').textContent=s+(r.mark?` Terakhir dibaca: ${ref(r.mark)}, halaman ${pageOf(r.mark)}.`:'');
  $('cont').disabled=false;$('cont').textContent=r.mark&&r.mark<6236?`Lanjut baca dari halaman ${nx}`:'Mulai dari halaman 1';
  rose(r.mark,d);
  $('steps').innerHTML=(a<RAM?`<div><b>${P.p} halaman</b>per hari sebelum Ramadan, misalnya ${Math.ceil(P.p/2)} pagi dan ${Math.floor(P.p/2)} malam</div>`:'')+(dn(P.goal)>=RAM?`<div><b>${P.r} halaman</b>per hari selama Ramadan${P.r%5?'':`, ${P.r/5} setiap selesai salat wajib`}</div>`:'');
  let end=a;while(cum(P,end)<604)end++;$('steps').innerHTML+=`<div><b>${fmt(end,{day:'numeric',month:'long'})}</b>perkiraan khatam jika mengikuti rencana</div>`;
  if(document.activeElement!==$('goal'))$('goal').value=P.goal;$('goal').min=ds(t);
  let o='',mo='';for(let n=a;n<=end;n++){const m=fmt(n,{month:'long',year:'numeric'});if(m!==mo){o+=(mo?'</div>':'')+`<p class="mon">${m}</p><div class="days">`;mo=m}
-  const x=cum(P,n-1)+1,y=cum(P,n);o+=`<div class="d${d>=y?' ok':n<t?' late':''}${n===t?' now':''}"><b>${fmt(n,{day:'numeric'})}</b>${fmt(n,{weekday:'short'})}<br>${x}–${y}</div>`}
+  const x=cum(P,n-1)+1,y=cum(P,n),gp=d+1>=x&&d+1<=y?d+1:x;o+=`<button class="d${d>=y?' ok':n<t?' late':''}${n===t?' now':''}" data-p="${gp}" aria-label="${fmt(n,{weekday:'long',day:'numeric',month:'long'})}, halaman ${x}–${y}. Buka halaman ${gp}"><b>${fmt(n,{day:'numeric'})}</b>${fmt(n,{weekday:'short'})}<br>${x}–${y}</button>`}
  $('cal').innerHTML=o+'</div>';
  const many=Object.keys(R).length>1;
  $('ppl').innerHTML=Object.entries(R).map(([k,v])=>{const e=doneP(v.mark);return`<div class="p${k===me?' me':''}"><span><b>${esc(v.name)}</b><br>${v.mark?esc(ref(v.mark))+`, ${e} dari 604 halaman`:'Belum mulai'}</span><span class="row">${k===me?'':`<button data-use="${esc(k)}">Pilih</button>`}<button data-ren="${esc(k)}">Ganti nama</button>${many?`<button data-del="${esc(k)}">Hapus</button>`:''}</span><i><u style="width:${e/6.04}%"></u></i></div>`}).join('');
@@ -276,8 +294,41 @@ function word(t,k){k=[...k];const X=[];let b=-1,f=-1;
 const ayat=(t,k)=>{let p=0;return t.split(' ').map(w=>{const c=k.slice(p,p+w.length);p+=w.length+1;const r=word(w,c);return w.includes('\u06e4')?`<span class="sj">${r}</span>`:r}).join(' ')};
 // Kalau lebar kedua lapisan tidak sama, pakai satu lapisan: huruf bertanwin diwarnai utuh
 const lay=()=>{const w=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width},A=[...document.querySelectorAll('.tw')];A.forEach(e=>e.classList.remove('solo'));A.map(e=>Math.abs(w(e.children[0])-w(e.children[1]))>.4).forEach((x,i)=>x&&A[i].classList.add('solo'))};
+// Kasyidah: tatweel (U+0640) disisipkan di antara dua huruf yang bersambung dalam satu kata, sesudah harakat huruf pertama.
+// Satu tempat per kata, dipilih: sesudah sin/syin/shad/dhad, lalu sebelum huruf akhir, lalu sambungan lain. Lafaz Allah dan lam-alif tidak ditarik.
+const MN=/^\p{Mn}*$/u,CAP=[0,5,5,4,3];
+function spots(t){const o=[];let i=0;
+ for(const w of t.split(' ')){const B=[];for(let x=0;x<w.length;x++)if(ISB.test(w[x]))B.push(x);let b0=null;
+  if(!/لله/.test(B.map(x=>w[x]).join('')))for(let j=1;j<B.length;j++){const a=B[j-1],b=B[j],p=w[a],q=w[b];
+   if(p==='ـ'||q==='ـ'||q==='ء'||!DUAL.test(p)||p==='ل'&&/[اأإآٱ]/.test(q)||!MN.test(w.slice(a+1,b)))continue;
+   const r=/[سشصض]/.test(p)?1:j===B.length-1&&/[اأإآدذهةلكطظ]/.test(q)?2:/[جحخم]/.test(q)?4:3;
+   if(!b0||r<b0.r||r===b0.r&&b>b0.b)b0={r,b}}
+  if(b0)o.push({at:i+b0.b,r:b0.r});i+=w.length+1}
+ return o}
+// n tarikan dibagi rata ke kata-kata di baris itu, paling banyak 3–5 per kata
+function place(x,n){const C=[];x[2].forEach((s,j)=>spots(s[2]).forEach(p=>C.push({...p,j,c:0})));if(!C.length)return null;
+ C.forEach((c,i)=>c.k=c.r+(i+1)*.618034%1*.9);C.sort((a,b)=>a.k-b.k);
+ for(let ps=1;n>0&&ps<=5;ps++)for(const c of C)if(n>0&&CAP[c.r]>=ps){c.c++;n--}
+ const P={};for(const c of C)if(c.c)(P[c.j]=P[c.j]||[]).push([c.at,c.c]);return P}
+// Tatweel memakai warna tajwid huruf sebelumnya, sama seperti yang dihitung word()
+const TAN=(t,x)=>/[\u08f0-\u08f2\u06e2\u06ed]/.test(t[x])||/[\u064e-\u0650]/.test(t[x])&&/[\u06e2\u06ed]/.test(t[x+1]||'');
+function pull(t,k,L){let o='',m='',p=0;
+ for(const[at,c]of L.sort((a,b)=>a[0]-b[0])){let a=at-1;while(a>0&&!ISB.test(t[a]))a--;let col=k[a];for(let x=a+1;x<at;x++)if(k[x]!=='.'&&k[x]!==col&&!TAN(t,x))col=k[x];
+  o+=t.slice(p,at)+'ـ'.repeat(c);m+=k.slice(p,at)+col.repeat(c);p=at}
+ return[o+t.slice(p),m+k.slice(p)]}
+const line=(x,P)=>x[2].map(([s,a,t,k,e],j)=>{if(P&&P[j])[t,k]=pull(t,k,P[j]);return`<span class="v" role="button" tabindex="0" data-i="${SS[s-1]+a-1}">${ayat(t,k)}${e?`<span class="n">\u00a0\u06dd${ar(a)}</span>`:''}</span>`}).join(' ');
+// Lebar satu tatweel per ukuran huruf, diukur dari font
+let KW=0;function kw(){if(KW)return KW;const e=document.createElement('span');e.style.cssText='position:absolute;visibility:hidden;white-space:pre;font-size:100px';$('txt').append(e);
+ e.textContent='ب'+'ـ'.repeat(16)+'ب';const a=e.getBoundingClientRect().width;e.textContent='بب';const v=(a-e.getBoundingClientRect().width)/1600;e.remove();if(v>0&&document.fonts?.check?.('100px AQ'))KW=v;return v>0?v:.19}
+// Sisa lebar: huruf dilebarkan/dirapatkan sedikit (s), jarak kata berubah sedikit (w, px), ukuran huruf dikecilkan hanya kalau masih terlalu panjang (z)
+function solve(n,g,tg,f){let s=1,w=0,z=1,u=n;
+ if(n<tg){s=Math.min(1.04,tg/n);if(n*s<tg&&g)w=Math.min(.06*f,(tg/s-n)/g);u=n+w*g;
+  if(u*s<tg)s=Math.min(1.1,tg/u);if(u*s<tg&&g){w=Math.min(.15*f,(tg/s-n)/g);u=n+w*g}}
+ else if(n>tg){if(g)w=-Math.min(.06*f,(n-tg)/g);u=n+w*g;if(u>tg)s=Math.max(.94,tg/u);
+  if(u*s>tg&&g){w=-Math.min(.1*f,(n-tg/s)/g);u=n+w*g}if(u*s>tg)s=Math.max(.9,tg/u);if(u*s>tg)z=tg/(u*s)}
+ return[s,w,z]}
 // Satu ukuran huruf untuk semua halaman: dari tinggi layar (15 baris) dan lebar layar (baris penuh ≈ K × ukuran huruf).
-// Baris yang lebih panjang dari itu dikecilkan sedikit; baris yang lebih pendek direnggangkan jarak katanya supaya penuh.
+// Baris pendek ditarik (kasyidah), lalu huruf dilebarkan sampai 4% dan jarak kata sedikit; baris panjang dirapatkan.
 const K=18.5,RH=1.95;
 function fit(){if(tab!=='baca')return;const S=$('stage'),T=$('txt'),B=$('baca');
  const sw=S.clientWidth-16,sh=S.clientHeight-16;if(sw<=0||sh<=0)return;
@@ -288,23 +339,35 @@ function fit(){if(tab!=='baca')return;const S=$('stage'),T=$('txt'),B=$('baca');
  const pitch=tall?f*2.05:Math.max(f*RH,Math.min((sh-2*py-bw)/15,f*2.35)),W=Math.floor(K*f);
  const st=document.documentElement.style;st.setProperty('--f',f.toFixed(2)+'px');st.setProperty('--pitch',pitch.toFixed(2)+'px');st.setProperty('--W',W+'px');st.setProperty('--px',px+'px');st.setProperty('--py',py+'px');
  B.classList.toggle('small',tall);S.classList.toggle('scroll',tall);
+ const rows=[...T.querySelectorAll('.t')];if(!rows.length)return;
+ const fo=document.activeElement?.closest?.('#txt .v')?.dataset.i,tw=kw()*f;
+ for(const d of rows){const e=d.firstElementChild;e.removeAttribute('style');e.innerHTML=line(LN[d.dataset.l])}
  lay();
- T.querySelectorAll('.t').forEach(d=>{const e=d.firstChild;if(!e)return;e.style.fontSize='';e.style.wordSpacing='';const n=e.getBoundingClientRect().width,w=Math.min(1,+d.dataset.w||1),tg=W*(w>.97?1:w);
-  const g=(e.textContent.match(/[ \u00a0]/g)||[]).length;
-  if(n>W+.5){const c=g?Math.min((n-W)/g,f*.16):0;if(c)e.style.wordSpacing=(-c).toFixed(2)+'px';const m=n-c*g;if(m>W+.5)e.style.fontSize=(f*W/m).toFixed(2)+'px'}
-  else if(tg>n&&g)e.style.wordSpacing=Math.min((tg-n)/g,f*1.6).toFixed(2)+'px'})}
+ const J=rows.map(d=>{const e=d.firstElementChild,n=e.getBoundingClientRect().width,w=Math.min(1,+d.dataset.w||1),tg=W*(w>.97?1:w)-.5,g=(e.textContent.match(/[ \u00a0]/g)||[]).length,want=tg/1.04-n-.06*f*g;
+  return{d,e,n,tg,g,P:want>tw/2?place(LN[d.dataset.l],Math.round(want/tw)):null}});
+ let re=0;for(const j of J)if(j.P){j.e.innerHTML=line(LN[j.d.dataset.l],j.P);re=1}
+ if(re)lay();
+ for(const j of J){const[s,w,z]=solve(j.P?j.e.getBoundingClientRect().width:j.n,j.g,j.tg,f),st=j.e.style;
+  if(z<.999)st.fontSize=(f*z).toFixed(2)+'px';if(Math.abs(w)>.005)st.wordSpacing=(w/f).toFixed(4)+'em';if(Math.abs(s-1)>.0005)st.transform=`scaleX(${s.toFixed(4)})`}
+ if(fo)T.querySelector(`.v[data-i="${fo}"]`)?.focus({preventScroll:true});
+ paint()}
 document.fonts?.ready.then(()=>fit());document.fonts?.addEventListener?.('loadingdone',()=>fit());
 let fz='';new ResizeObserver(()=>{const S=$('stage'),z=S.clientWidth+'x'+S.clientHeight;if(z!==fz){fz=z;fit()}}).observe($('stage'));
 $('leg').innerHTML=[['p','Idgam bigunnah, idgam mimi, gunnah','tahan 2 harakat','Mad lazim, mad farq','6 harakat'],['g','Ikhfa, ikhfa syafawi','tahan 2 harakat','Mad jaiz munfasil, mad silah tawilah','4 atau 5 harakat'],['r','Idgam bilagunnah, mutajanisain, mutaqaribain, mutamasilain','lebur tanpa ditahan'],['b','Iqlab','tahan 2 harakat','Mad wajib muttasil','4 atau 5 harakat'],['q','Qalqalah','suara dipantulkan']].map(([c,...x])=>`<div><i style="background:var(--${c})"></i><span>${x.map((y,i)=>i%2?`${y}. `:`<b>${y}</b>`).join('')}</span></div>`).join('');
 const view=()=>{const t=LS.get('tj',true),g=LS.get('gr',true);$('tj').checked=t;$('gr').checked=g;$('txt').classList.toggle('tj',t);$('txt').classList.toggle('ruled',g);$('leg').hidden=!t};
 $('tj').onchange=e=>{LS.set('tj',e.target.checked);view()};$('gr').onchange=e=>{LS.set('gr',e.target.checked);view()};
+// Warna halaman: pilihan pembaca menimpa tampilan HP atau aplikasi (data-theme dari penampil)
+const thm=()=>{const v=LS.get('thm','auto'),D=document.documentElement;if(v==='light'||v==='dark')D.dataset.pick=v;else delete D.dataset.pick;document.querySelectorAll('[name=thm]').forEach(x=>x.checked=x.value===(D.dataset.pick||'auto'))};
+$('thm').onchange=e=>{LS.set('thm',e.target.value);thm()};thm();
+$('today').onclick=()=>{open(tgp);show('baca')};
+$('cal').onclick=e=>{const b=e.target.closest('[data-p]');if(b){open(+b.dataset.p);show('baca')}};
 const ar=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
 function setPick(p){const s0=last(SS,PG[p-1]);$('pno').value=p;$('juz').value=last(JZ,PG[p-1]);if(document.activeElement!==$('sur')&&document.activeElement!==$('ayt')){$('sur').value=s0;$('ayt').max=CN[s0-1];$('ayt').value=Math.max(1,PG[p-1]-SS[s0-1]+1)}}
 async function open(p,s){pg=p=Math.max(1,Math.min(604,p|0||1));sel=s||0;if(ready)LS.set('pg.'+me,p);setPick(p);const s0=last(SS,PG[p-1]);
  $('ph1').textContent=`${NM[s0-1]} · Juz ${last(JZ,PG[p-1])}`;$('ph2').textContent=`Halaman ${p} dari 604`;$('prev').disabled=p<2;$('next').disabled=p>603;
  paint();
  try{const c=await chunk(Math.ceil(p/20));if(pg!==p)return;
-  $('txt').innerHTML=c[(p-1)%20].l.map(x=>x[0]==='s'?`<div class="r s"><span>سورة ${esc(AR[x[1]-1])}</span></div>`:x[0]==='b'?'<div class="r b"><span>بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</span></div>':`<div class="r t" data-w="${+x[1]}"><span>${x[2].map(([s,a,t,k,e])=>`<span class="v" role="button" tabindex="0" data-i="${SS[s-1]+a-1}">${ayat(t,k)}${e?`<span class="n">\u00a0\u06dd${ar(a)}</span>`:''}</span>`).join(' ')}</span></div>`).join('');fit();paint();
+  LN=c[(p-1)%20].l;$('txt').innerHTML=LN.map((x,l)=>x[0]==='s'?`<div class="r s"><span>سورة ${esc(AR[x[1]-1])}</span></div>`:x[0]==='b'?'<div class="r b"><span>بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</span></div>':`<div class="r t" data-w="${+x[1]}" data-l="${l}"><span>${line(x)}</span></div>`).join('');fit();paint();
   if(p%20===0&&p<604)chunk(p/20+1).catch(()=>{})}
  catch{if(pg===p)$('txt').innerHTML='<p class="msg" lang="id">Halaman ini belum bisa dimuat. Periksa internet, lalu <button id="again">coba lagi</button></p>'}}
 function paint(){if(!pg)return;const m=cur().mark,d=doneP(m),b=$('done');document.querySelectorAll('#txt .v').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('read',i<=m);e.classList.toggle('sel',i===sel)});

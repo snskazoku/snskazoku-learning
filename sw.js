@@ -1,6 +1,6 @@
 /* SNSKAZOKU Learning: keeps every app on the device so it plays without internet.
    Uses the internet copy when it can (so updates show up), and the saved copy when offline. */
-const VERSION = 'snskazoku-learning-8582fc1f96';
+const VERSION = 'snskazoku-learning-22e831459b';
 const FILES = ["./", "index.html", "grade5-mock-exams.html", "multiplication-training.html", "khatam.html", "amiri-quran.woff2", "mushaf/1.json", "mushaf/2.json", "mushaf/3.json", "mushaf/4.json", "mushaf/5.json", "mushaf/6.json", "mushaf/7.json", "mushaf/8.json", "mushaf/9.json", "mushaf/10.json", "mushaf/11.json", "mushaf/12.json", "mushaf/13.json", "mushaf/14.json", "mushaf/15.json", "mushaf/16.json", "mushaf/17.json", "mushaf/18.json", "mushaf/19.json", "mushaf/20.json", "mushaf/21.json", "mushaf/22.json", "mushaf/23.json", "mushaf/24.json", "mushaf/25.json", "mushaf/26.json", "mushaf/27.json", "mushaf/28.json", "mushaf/29.json", "mushaf/30.json", "mushaf/31.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener('install', (event) => {
