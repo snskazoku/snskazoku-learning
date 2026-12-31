@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<title>Khatam sebelum Idul Fitri</title>
+<title>Quran Leader to Make Khatam</title>
 <meta name="claude:search" content="Membaca Al-Quran 604 halaman mushaf Madinah, menyimpan ayat terakhir yang dibaca, dan mengikuti rencana khatam harian sampai Idul Fitri 2027 atau tanggal target lain yang dipilih bebas. Tiga bagian: Baca (satu halaman 15 baris bergaris yang diam, diratakan dengan tarikan huruf), Menu (target hari ini, pilih surah, ayat, juz atau halaman, rencana harian) dan Setting (pembaca, warna terang atau gelap, tajwid, garis). Tampilan biru kobalt dan pirus dengan bunga 30 kelopak, satu untuk tiap juz. Quran reader, khatam tracker, bookmark, jadwal ngaji.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
@@ -164,7 +164,7 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 </style>
 <section id="menu" class="scr" role="tabpanel" aria-labelledby="t-menu" hidden>
 <header id="top" class="band"><div class="in"><div>
-<h1 id="ttl">Khatam sebelum Idul Fitri</h1>
+<h1 id="ttl">Quran Leader to Make Khatam</h1>
 <button id="today" disabled><span id="tdy">Memuat catatan…</span><span id="tgo"></span></button><p id="sub"></p>
 <div class="row"><button class="go" id="cont" disabled>Lanjut baca</button></div>
 <p id="save" role="status"></p></div>
@@ -266,7 +266,7 @@ function draw(){const r=cur(),d=doneP(r.mark),P=r.plan,t=now(),a=dn(P.start),due
  $('sub').textContent=s+(r.mark?` Terakhir dibaca: ${ref(r.mark)}, halaman ${pageOf(r.mark)}.`:'');
  $('cont').disabled=false;$('cont').textContent=r.mark&&r.mark<6236?`Lanjut baca dari halaman ${nx}`:'Mulai dari halaman 1';
  rose(r.mark,d);
- const PC=P.even?pace(P):null;$('ttl').textContent=P.even?`Target khatam ${fmt(dn(P.goal),{day:'numeric',month:'long',year:'numeric'})}`:'Khatam sebelum Idul Fitri';$('ramn').hidden=!!P.even;
+ const PC=P.even?pace(P):null;$('ttl').textContent=P.even?`Target khatam ${fmt(dn(P.goal),{day:'numeric',month:'long',year:'numeric'})}`:'Quran Leader to Make Khatam';$('ramn').hidden=!!P.even;
  $('steps').innerHTML=PC?`<div><b>${PC[0]}</b>${PC[1]}</div>`:(a<RAM?`<div><b>${P.p} halaman</b>per hari sebelum Ramadan, misalnya ${Math.ceil(P.p/2)} pagi dan ${Math.floor(P.p/2)} malam</div>`:'')+(dn(P.goal)>=RAM?`<div><b>${P.r} halaman</b>per hari selama Ramadan${P.r%5?'':`, ${P.r/5} setiap selesai salat wajib`}</div>`:'');
  let end=a;while(cum(P,end)<604)end++;$('steps').innerHTML+=`<div><b>${fmt(end,{day:'numeric',month:'long',year:'numeric'})}</b>perkiraan khatam jika mengikuti rencana</div>`;
  if(document.activeElement!==$('goal'))$('goal').value=P.goal;$('goal').min=ds(t);
