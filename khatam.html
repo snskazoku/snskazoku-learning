@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Khatam sebelum Idul Fitri</title>
-<meta name="claude:search" content="Membaca Al-Quran 604 halaman mushaf Madinah, menyimpan ayat terakhir yang dibaca, dan mengikuti rencana khatam harian sebelum Idul Fitri 2027. Tiga bagian: Baca (satu halaman 15 baris bergaris yang diam, diratakan dengan tarikan huruf), Menu (target hari ini, pilih surah, ayat, juz atau halaman, rencana harian) dan Setting (pembaca, warna terang atau gelap, tajwid, garis). Tampilan biru kobalt dan pirus dengan bunga 30 kelopak, satu untuk tiap juz. Quran reader, khatam tracker, bookmark, jadwal ngaji.">
+<meta name="claude:search" content="Membaca Al-Quran 604 halaman mushaf Madinah, menyimpan ayat terakhir yang dibaca, dan mengikuti rencana khatam harian sampai Idul Fitri 2027 atau tanggal target lain yang dipilih bebas. Tiga bagian: Baca (satu halaman 15 baris bergaris yang diam, diratakan dengan tarikan huruf), Menu (target hari ini, pilih surah, ayat, juz atau halaman, rencana harian) dan Setting (pembaca, warna terang atau gelap, tajwid, garis). Tampilan biru kobalt dan pirus dengan bunga 30 kelopak, satu untuk tiap juz. Quran reader, khatam tracker, bookmark, jadwal ngaji.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
 <style>
@@ -164,7 +164,7 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 </style>
 <section id="menu" class="scr" role="tabpanel" aria-labelledby="t-menu" hidden>
 <header id="top" class="band"><div class="in"><div>
-<h1>Khatam sebelum Idul Fitri</h1>
+<h1 id="ttl">Khatam sebelum Idul Fitri</h1>
 <button id="today" disabled><span id="tdy">Memuat catatan…</span><span id="tgo"></span></button><p id="sub"></p>
 <div class="row"><button class="go" id="cont" disabled>Lanjut baca</button></div>
 <p id="save" role="status"></p></div>
@@ -179,10 +179,12 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;curso
 
 <section id="plan" class="band"><div class="in"><h2>Target dan rencana harian</h2>
 <div id="steps"></div>
-<div class="row"><label for="goal">Target selesai</label><input type="date" id="goal" max="2027-03-09"><button id="re">Atur ulang dari posisi sekarang</button></div>
+<div class="row"><label for="goal">Target selesai</label><input type="date" id="goal"><button id="re">Atur ulang dari posisi sekarang</button></div>
+<p style="margin-top:8px;font-size:14px">Pilih tanggal apa pun mulai hari ini, lalu tekan Atur ulang. Tidak ada batas akhirnya.</p>
 <p style="margin-top:20px">Ketuk satu hari untuk membuka halaman targetnya.</p>
 <div id="cal"></div>
-<p style="margin-top:18px;font-size:14px">Ramadan diperkirakan mulai 8 Februari 2027 dan Idul Fitri 9 atau 10 Maret 2027, menunggu pengumuman resmi.</p>
+<button id="more" style="margin-top:16px" hidden>Tampilkan hari berikutnya</button>
+<p id="ramn" style="margin-top:18px;font-size:14px">Ramadan diperkirakan mulai 8 Februari 2027 dan Idul Fitri 9 atau 10 Maret 2027, menunggu pengumuman resmi.</p>
 </div></section>
 </section>
 
@@ -236,11 +238,13 @@ const doneP=m=>!m?0:m===endOf(pageOf(m))?pageOf(m):pageOf(m)-1;
 const dn=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5},ds=n=>new Date(n*864e5).toISOString().slice(0,10);
 const now=()=>{const t=new Date;return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5};
 const fmt=(n,o)=>new Intl.DateTimeFormat('id-ID',{timeZone:'UTC',...o}).format(new Date(n*864e5));
-const RAM=dn('2027-02-08'),GOAL='2027-03-05';
-const mk=(start,goal,base)=>{const a=dn(start),b=dn(goal),r=Math.max(0,b-Math.max(a,RAM)+1),pre=Math.max(0,b-a+1-r),left=604-base;let p=1;while(p*pre+(p+2)*r<left&&p<604)p++;return{start,goal,base,p,r:p+2}};
-const cum=(P,n)=>{const a=dn(P.start);if(n<a)return P.base;const pre=Math.max(0,Math.min(n+1,RAM)-a),r=Math.max(0,n+1-Math.max(a,RAM));return Math.min(604,P.base+pre*P.p+r*P.r)};
+const RAM=dn('2027-02-08'),GOAL='2027-03-05',EID=dn('2027-03-09');
+// Target sesudah Idul Fitri 2027 (even): sisa halaman dibagi rata sampai tanggal target, tanpa batas akhir
+const mk=(start,goal,base)=>{const a=dn(start),b=dn(goal);if(b>EID){const p=Math.ceil((604-base)/(b-a+1));return{start,goal,base,p,r:p,even:true}}const r=Math.max(0,b-Math.max(a,RAM)+1),pre=Math.max(0,b-a+1-r),left=604-base;let p=1;while(p*pre+(p+2)*r<left&&p<604)p++;return{start,goal,base,p,r:p+2}};
+const pace=P=>{const v=(604-P.base)/(dn(P.goal)-dn(P.start)+1),lo=Math.floor(v),hi=Math.ceil(v),k=Math.round(1/v);return v<1?['1 halaman',`untuk sekitar ${k<2?'1–2':k} hari`]:[lo===hi?`${hi} halaman`:`${lo}–${hi} halaman`,'per hari, dibagi rata sampai tanggal target']};
+const cum=(P,n)=>{const a=dn(P.start);if(n<a)return P.base;if(P.even){const N=dn(P.goal)-a+1;return Math.min(604,P.base+Math.ceil((604-P.base)*Math.min(N,n-a+1)/N))}const pre=Math.max(0,Math.min(n+1,RAM)-a),r=Math.max(0,n+1-Math.max(a,RAM));return Math.min(604,P.base+pre*P.p+r*P.r)};
 const fresh=n=>({name:n,mark:0,plan:mk('2026-12-25',GOAL,0)});
-let R={saya:fresh('Saya')},me=LS.get('me','saya'),pg=0,sel=0,db=null,ready=false,undo=null,q=Promise.resolve(),cache={},tt,exists=new Set,tab='baca',tgp=1,LN=[];
+let R={saya:fresh('Saya')},me=LS.get('me','saya'),pg=0,sel=0,db=null,ready=false,undo=null,q=Promise.resolve(),cache={},tt,exists=new Set,tab='baca',tgp=1,LN=[],calN=120;
 const cur=()=>R[me]||R[me=Object.keys(R)[0]];
 const say=t=>{$('save').textContent=t;$('save2').textContent=t};
 function put(id,v){R[id]=v;draw();
@@ -254,7 +258,7 @@ function draw(){const r=cur(),d=doneP(r.mark),P=r.plan,t=now(),a=dn(P.start),due
  const rg=(x,y)=>x>=y?`halaman ${y}`:`halaman ${x}–${y}`;let h,s;
  if(r.mark===6236){h='Alhamdulillah, khatam';s='Semua 604 halaman sudah selesai dibaca.'}
  else if(t<a){h=`Mulai ${t+1===a?'besok':fmt(a,{day:'numeric',month:'long'})}`;s=`Target hari pertama: ${rg(P.base+1,cum(P,a))}. Boleh mulai lebih awal.`}
- else if(d>=due){h='Target hari ini selesai';const n=cum(P,t+1);s=d>=n?`Sudah lebih cepat ${d-due} halaman dari rencana.`:`Besok: ${rg(d+1,n)}.`}
+ else if(d>=due){h='Target hari ini selesai';const n=cum(P,t+1);s=d>due?`Sudah lebih cepat ${d-due} halaman dari rencana.`:n<=due?'Besok belum ada halaman baru.':`Besok: ${rg(d+1,n)}.`}
  else{h=`Hari ini ${rg(d+1,due)}`;const lt=cum(P,t-1)-d;s=lt>0?`Termasuk ${lt} halaman yang tertinggal. Kalau terlalu banyak, atur ulang rencana di bawah.`:`${due-d} halaman lagi untuk hari ini.`}
  tgp=Math.min(604,d+1);const kh=r.mark===6236;
  $('tdy').textContent=h;$('tgo').textContent=kh?'':`${t>=a&&d>=due?'Lanjut ke':'Buka'} halaman ${tgp} ›`;$('today').disabled=kh;
@@ -262,11 +266,14 @@ function draw(){const r=cur(),d=doneP(r.mark),P=r.plan,t=now(),a=dn(P.start),due
  $('sub').textContent=s+(r.mark?` Terakhir dibaca: ${ref(r.mark)}, halaman ${pageOf(r.mark)}.`:'');
  $('cont').disabled=false;$('cont').textContent=r.mark&&r.mark<6236?`Lanjut baca dari halaman ${nx}`:'Mulai dari halaman 1';
  rose(r.mark,d);
- $('steps').innerHTML=(a<RAM?`<div><b>${P.p} halaman</b>per hari sebelum Ramadan, misalnya ${Math.ceil(P.p/2)} pagi dan ${Math.floor(P.p/2)} malam</div>`:'')+(dn(P.goal)>=RAM?`<div><b>${P.r} halaman</b>per hari selama Ramadan${P.r%5?'':`, ${P.r/5} setiap selesai salat wajib`}</div>`:'');
- let end=a;while(cum(P,end)<604)end++;$('steps').innerHTML+=`<div><b>${fmt(end,{day:'numeric',month:'long'})}</b>perkiraan khatam jika mengikuti rencana</div>`;
+ const PC=P.even?pace(P):null;$('ttl').textContent=P.even?`Target khatam ${fmt(dn(P.goal),{day:'numeric',month:'long',year:'numeric'})}`:'Khatam sebelum Idul Fitri';$('ramn').hidden=!!P.even;
+ $('steps').innerHTML=PC?`<div><b>${PC[0]}</b>${PC[1]}</div>`:(a<RAM?`<div><b>${P.p} halaman</b>per hari sebelum Ramadan, misalnya ${Math.ceil(P.p/2)} pagi dan ${Math.floor(P.p/2)} malam</div>`:'')+(dn(P.goal)>=RAM?`<div><b>${P.r} halaman</b>per hari selama Ramadan${P.r%5?'':`, ${P.r/5} setiap selesai salat wajib`}</div>`:'');
+ let end=a;while(cum(P,end)<604)end++;$('steps').innerHTML+=`<div><b>${fmt(end,{day:'numeric',month:'long',year:'numeric'})}</b>perkiraan khatam jika mengikuti rencana</div>`;
  if(document.activeElement!==$('goal'))$('goal').value=P.goal;$('goal').min=ds(t);
- let o='',mo='';for(let n=a;n<=end;n++){const m=fmt(n,{month:'long',year:'numeric'});if(m!==mo){o+=(mo?'</div>':'')+`<p class="mon">${m}</p><div class="days">`;mo=m}
-  const x=cum(P,n-1)+1,y=cum(P,n),gp=d+1>=x&&d+1<=y?d+1:x;o+=`<button class="d${d>=y?' ok':n<t?' late':''}${n===t?' now':''}" data-p="${gp}" aria-label="${fmt(n,{weekday:'long',day:'numeric',month:'long'})}, halaman ${x}–${y}. Buka halaman ${gp}"><b>${fmt(n,{day:'numeric'})}</b>${fmt(n,{weekday:'short'})}<br>${x}–${y}</button>`}
+ // Rencana panjang ditampilkan bertahap, mulai dua minggu sebelum hari ini
+ const cs=end-a>200?Math.min(end,Math.max(a,t-14)):a,ce=end-a>200?Math.min(end,cs+calN-1):end;$('more').hidden=ce>=end;
+ let o='',mo='';for(let n=cs;n<=ce;n++){const m=fmt(n,{month:'long',year:'numeric'});if(m!==mo){o+=(mo?'</div>':'')+`<p class="mon">${m}</p><div class="days">`;mo=m}
+  const y=cum(P,n),x=Math.min(y,cum(P,n-1)+1),xy=x===y?`${y}`:`${x}–${y}`,gp=d+1>=x&&d+1<=y?d+1:x;o+=`<button class="d${d>=y?' ok':n<t?' late':''}${n===t?' now':''}" data-p="${gp}" aria-label="${fmt(n,{weekday:'long',day:'numeric',month:'long'})}, halaman ${xy}. Buka halaman ${gp}"><b>${fmt(n,{day:'numeric'})}</b>${fmt(n,{weekday:'short'})}<br>${xy}</button>`}
  $('cal').innerHTML=o+'</div>';
  const many=Object.keys(R).length>1;
  $('ppl').innerHTML=Object.entries(R).map(([k,v])=>{const e=doneP(v.mark);return`<div class="p${k===me?' me':''}"><span><b>${esc(v.name)}</b><br>${v.mark?esc(ref(v.mark))+`, ${e} dari 604 halaman`:'Belum mulai'}</span><span class="row">${k===me?'':`<button data-use="${esc(k)}">Pilih</button>`}<button data-ren="${esc(k)}">Ganti nama</button>${many?`<button data-del="${esc(k)}">Hapus</button>`:''}</span><i><u style="width:${e/6.04}%"></u></i></div>`}).join('');
@@ -362,7 +369,7 @@ $('tj').onchange=e=>{LS.set('tj',e.target.checked);view()};$('gr').onchange=e=>{
 // Warna halaman: pilihan pembaca menimpa tampilan HP atau aplikasi (data-theme dari penampil)
 const thm=()=>{const v=LS.get('thm','auto'),D=document.documentElement;if(v==='light'||v==='dark')D.dataset.pick=v;else delete D.dataset.pick;document.querySelectorAll('[name=thm]').forEach(x=>x.checked=x.value===(D.dataset.pick||'auto'))};
 $('thm').onchange=e=>{LS.set('thm',e.target.value);thm()};thm();
-$('today').onclick=()=>{open(tgp);show('baca')};
+$('today').onclick=()=>{open(tgp);show('baca')};$('more').onclick=()=>{calN+=120;draw()};
 $('cal').onclick=e=>{const b=e.target.closest('[data-p]');if(b){open(+b.dataset.p);show('baca')}};
 const ar=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
 function setPick(p){const s0=last(SS,PG[p-1]);$('pno').value=p;$('juz').value=last(JZ,PG[p-1]);if(document.activeElement!==$('sur')&&document.activeElement!==$('ayt')){$('sur').value=s0;$('ayt').max=CN[s0-1];$('ayt').value=Math.max(1,PG[p-1]-SS[s0-1]+1)}}
@@ -392,9 +399,9 @@ $('done').onclick=()=>{if(sel){const i=sel;sel=0;mark(i,`Disimpan: ${ref(i)}.`)}
 const pick=e=>{if(e.target.id==='again')return open(pg);const v=e.target.closest('.v');if(v){const i=+v.dataset.i;sel=sel===i?0:i;paint()}};
 $('txt').onclick=pick;$('txt').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){if(e.target.closest('.v')){e.preventDefault();pick(e)}}};
 $('undo').onclick=()=>{undo?.();undo=null;$('toast').hidden=true};
-$('re').onclick=()=>{if(!ready)return;const g=$('goal').value,r=cur(),t=now(),base=doneP(r.mark);if(!g||dn(g)<t||g>'2027-03-09'){undo=null;toast('Pilih tanggal antara hari ini dan 9 Maret 2027.');return}
- const id=me,old=r.plan,st=Math.max(t,Math.min(dn('2026-12-25'),dn(g)));undo=()=>put(id,{...R[id],plan:old});put(id,{...r,plan:mk(ds(st),g,Math.min(base,603))});toast('Rencana diatur ulang.')};
-$('add').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim();if(!n||!ready)return;const id='p'+Date.now().toString(36);me=id;LS.set('me',id);$('nm').value='';const r=fresh(n);if(now()>dn('2026-12-25'))r.plan=mk(ds(now()),now()>dn(GOAL)?ds(now()):GOAL,0);put(id,r);go()};
+$('re').onclick=()=>{if(!ready)return;const g=$('goal').value,r=cur(),t=now(),base=doneP(r.mark);if(!/^\d{4}-\d\d-\d\d$/.test(g)||dn(g)<t){undo=null;toast('Pilih tanggal mulai hari ini atau sesudahnya.');return}
+ const id=me,old=r.plan,st=Math.max(t,Math.min(dn('2026-12-25'),dn(g)));undo=()=>put(id,{...R[id],plan:old});put(id,{...r,plan:mk(ds(st),g,Math.min(base,603))});calN=120;$('goal').blur();draw();toast(`Target sekarang ${fmt(dn(g),{day:'numeric',month:'long',year:'numeric'})}.`)};
+$('add').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim();if(!n||!ready)return;const id='p'+Date.now().toString(36);me=id;LS.set('me',id);$('nm').value='';const r=fresh(n);if(now()>dn('2026-12-25'))r.plan=mk(ds(now()),now()>dn(GOAL)?ds(now()+89):GOAL,0);put(id,r);go()};
 $('ppl').onclick=async e=>{const b=e.target,k=b.dataset.use||b.dataset.ren||b.dataset.del;if(!k||!ready)return;
  if(b.dataset.use){me=k;LS.set('me',me);undo=null;draw();go();toast(`${R[k].name} sedang membaca.`);return}
  if(b.dataset.ren){const s=b.closest('.p').firstChild,i=document.createElement('input');i.value=R[k].name;i.maxLength=30;i.setAttribute('aria-label','Nama');i.id='ren';s.replaceChildren(i);i.focus();b.textContent='Simpan';delete b.dataset.ren;b.onclick=ev=>{ev.stopPropagation();const n=i.value.trim();if(n)put(k,{...R[k],name:n})};i.onkeydown=v=>{if(v.key==='Enter')b.click()};return}
@@ -405,11 +412,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('ren')
 draw();rose(0,0);go();
 const h=self.claude?.hot;h?.snapshot?.(()=>({n:$('nm').value}));h?.ready?.(d=>{if(d?.n)$('nm').value=d.n});
 const local=()=>{if(ready)return;R=LS.get('local',R);ready=true;draw();go();say('Catatan hanya tersimpan di perangkat ini. Setiap perangkat punya catatannya sendiri.')};
-(async()=>{const slow=setTimeout(()=>{if(!ready){$('today').textContent='Catatan belum termuat';$('sub').textContent='Kamu sudah bisa membaca. Tombol simpan aktif setelah catatan termuat.'}},10000);
+(async()=>{const slow=setTimeout(()=>{if(!ready){$('tdy').textContent='Catatan belum termuat';$('sub').textContent='Kamu sudah bisa membaca. Tombol simpan aktif setelah catatan termuat.'}},10000);
  try{db=await self.claude?.use?.('db')??null}catch{db=null}
  if(!db){clearTimeout(slow);return local()}
  db.collection('readers').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(slow);const f=!ready,n={};s.docs.forEach(x=>{const v=x.data();if(v?.plan?.start&&v.plan.goal&&v.plan.p>0&&v.plan.r>0)n[x.id]={...v,mark:Math.max(0,Math.min(6236,v.mark|0))}});
-  if(!Object.keys(n).length)n.saya=fresh('Saya');R=n;ready=true;if($('ren'))return;draw();if(f)go()},()=>{clearTimeout(slow);if(!ready){$('today').textContent='Catatan belum termuat';$('sub').textContent='Muat ulang halaman untuk mencoba lagi.'}else say('Sambungan terputus. Muat ulang halaman sebelum menyimpan.')})})();
+  if(!Object.keys(n).length)n.saya=fresh('Saya');R=n;ready=true;if($('ren'))return;draw();if(f)go()},()=>{clearTimeout(slow);if(!ready){$('tdy').textContent='Catatan belum termuat';$('sub').textContent='Muat ulang halaman untuk mencoba lagi.'}else say('Sambungan terputus. Muat ulang halaman sebelum menyimpan.')})})();
 }</script>
 <!-- SNSKAZOKU Learning: back button + offline helper -->
 <a id="fa-home" href="./" title="Back to SNSKAZOKU Learning" aria-label="Back to SNSKAZOKU Learning"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2h4.4v-5.4h3.2v5.4H18V10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></a>
